@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WestBat Delivery Services — Lemery, Batangas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --blue: #1A56DB;
+    --yellow: #F5C518;
+    --white: #FFFFFF;
+    --light: #F4F7FF;
+    --gray: #6B7280;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(11,31,58,0.97); backdrop-filter: blur(10px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 32px;
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--yellow); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 600; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta { background: var(--yellow); color: var(--navy); border: none; padding: 10px 22px; border-radius: 99px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,197,24,0.4); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 32px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,197,24,0.15); border: 1px solid rgba(245,197,24,0.3); border-radius: 99px; padding: 6px 16px; margin-bottom: 20px; }
+  .hero-badge span { color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: 0.05em; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 7vw, 80px); color: var(--white); line-height: 1; letter-spacing: 2px; margin-bottom: 20px; }
+  .hero h1 em { color: var(--yellow); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.7; margin-bottom: 36px; max-width: 420px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--yellow); color: var(--navy); padding: 14px 32px; border-radius: 99px; font-weight: 800; font-size: 15px; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,197,24,0.4); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.3); color: white; padding: 14px 32px; border-radius: 99px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* HERO VISUAL */
+  .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+  .truck-box {
+    width: 320px; height: 320px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(26,86,219,0.3), rgba(245,197,24,0.1));
+    border: 2px solid rgba(245,197,24,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 130px;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  .stats-float {
+    position: absolute; background: white; border-radius: 14px; padding: 12px 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15); font-weight: 800;
+  }
+  .stats-float.s1 { top: 20px; right: -10px; }
+  .stats-float.s2 { bottom: 40px; left: -20px; }
+  .stats-float .num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--blue); }
+  .stats-float .lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--yellow); padding: 28px 32px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-item .n { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--navy); }
+  .stat-item .l { font-size: 13px; font-weight: 700; color: rgba(11,31,58,0.7); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section { padding: 80px 32px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 52px); color: var(--navy); letter-spacing: 1px; margin-bottom: 16px; line-height: 1.1; }
+  .section-sub { color: var(--gray); font-size: 16px; line-height: 1.7; max-width: 500px; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--light); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
+  .step-card { background: white; border-radius: var(--radius); padding: 32px 24px; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(11,31,58,0.1); }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: var(--yellow); line-height: 1; margin-bottom: 12px; }
+  .step-icon { font-size: 32px; margin-bottom: 12px; }
+  .step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .step-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+  .service-card { border-radius: var(--radius); padding: 32px; border: 2px solid #E5EAF5; transition: all 0.2s; cursor: default; }
+  .service-card:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(26,86,219,0.1); transform: translateY(-4px); }
+  .service-icon { font-size: 40px; margin-bottom: 16px; }
+  .service-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .service-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+  .service-tag { display: inline-block; margin-top: 14px; background: var(--light); color: var(--blue); padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+
+  /* AWARD */
+  .award-section { background: var(--navy); }
+  .award-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .award-badge { background: linear-gradient(135deg, rgba(245,197,24,0.15), rgba(26,86,219,0.15)); border: 2px solid rgba(245,197,24,0.3); border-radius: 20px; padding: 40px; text-align: center; }
+  .award-badge .icon { font-size: 64px; margin-bottom: 16px; }
+  .award-badge h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--yellow); letter-spacing: 1px; margin-bottom: 8px; }
+  .award-badge p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; }
+  .award-text .section-title { color: white; }
+  .award-text .section-sub { color: rgba(255,255,255,0.6); }
+  .award-text ul { margin-top: 24px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .award-text ul li { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.8); font-size: 15px; }
+  .award-text ul li::before { content: '✓'; background: var(--yellow); color: var(--navy); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-card { display: flex; gap: 16px; align-items: flex-start; background: var(--light); border-radius: var(--radius); padding: 20px; }
+  .contact-card .icon { font-size: 28px; flex-shrink: 0; }
+  .contact-card h4 { font-size: 13px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .contact-card p { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .contact-card a { color: var(--blue); text-decoration: none; font-weight: 700; }
+
+  .order-box { background: var(--navy); border-radius: 20px; padding: 36px; color: white; }
+  .order-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--yellow); letter-spacing: 1px; margin-bottom: 8px; }
+  .order-box p { color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+  .order-box .btn-primary { width: 100%; text-align: center; font-size: 16px; padding: 16px; display: block; }
+  .messenger-btn { display: block; width: 100%; text-align: center; background: #1877F2; color: white; padding: 14px; border-radius: 99px; font-weight: 800; font-size: 15px; text-decoration: none; margin-top: 12px; transition: all 0.2s; }
+  .messenger-btn:hover { background: #0d65d9; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.08); padding: 32px; text-align: center; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+  footer span { color: var(--yellow); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 90px 20px 50px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero p { margin: 0 auto 28px; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { display: none; }
+    .stats-bar { gap: 32px; padding: 24px 20px; }
+    section { padding: 60px 20px; }
+    .award-inner { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">WestBat</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content fade-in">
+      <div class="hero-badge"><span>🏆 Award-Winning · Lemery, Batangas</span></div>
+      <h1>FAST. SAFE.<br/><em>RELIABLE.</em></h1>
+      <p>WestBat Delivery Services brings your favorite food straight to your door. Proudly serving Lemery and surrounding areas in Batangas.</p>
+      <div class="hero-btns">
+        <a href="tel:09683780645" class="btn-primary">📞 Call to Order</a>
+        <a href="#how" class="btn-outline">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="truck-box">🚚</div>
+      <div class="stats-float s1">
+        <div class="num">12K</div>
+        <div class="lbl">Followers</div>
+      </div>
+      <div class="stats-float s2">
+        <div class="num">4.2K</div>
+        <div class="lbl">Deliveries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="n">12K+</div><div class="l">Happy Customers</div></div>
+  <div class="stat-item"><div class="n">4.2K</div><div class="l">Orders Delivered</div></div>
+  <div class="stat-item"><div class="n">2019</div><div class="l">Established</div></div>
+  <div class="stat-item"><div class="n">24/7</div><div class="l">Always Ready</div></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">HOW TO ORDER</h2>
+      <p class="section-sub">Getting your food delivered is easy. Just follow these simple steps and we'll handle the rest.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card fade-in">
+        <div class="step-num">01</div>
+        <div class="step-icon">📱</div>
+        <h3>Contact Us</h3>
+        <p>Call or message us on Facebook Messenger. Tell us what you want and where to deliver.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">02</div>
+        <div class="step-icon">🍽️</div>
+        <h3>Place Your Order</h3>
+        <p>We pick up your order from your chosen restaurant or food stall in Lemery.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3>We Deliver</h3>
+        <p>Our rider heads straight to your address. Fast, safe, and on time — every time.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">04</div>
+        <div class="step-icon">😊</div>
+        <h3>Enjoy!</h3>
+        <p>Receive your order at your doorstep. Hot, fresh, and hassle-free delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">OUR SERVICES</h2>
+      <p class="section-sub">More than just food delivery — we're your trusted local delivery partner in Lemery.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">🍔</div>
+        <h3>Food Delivery</h3>
+        <p>From your favorite carinderia to restaurants — we pick up and deliver any food in Lemery and nearby areas.</p>
+        <span class="service-tag">Most Popular</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🛒</div>
+        <h3>Grocery & Errands</h3>
+        <p>Too busy to go out? We'll do your errands, pick up groceries, and deliver straight to you.</p>
+        <span class="service-tag">Available</span>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">📦</div>
+        <h3>Parcel Delivery</h3>
+        <p>Need to send a package within Lemery? We handle local parcel and document delivery safely.</p>
+        <span class="service-tag">Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARD SECTION -->
+<section class="award-section" id="about">
+  <div class="section-inner">
+    <div class="award-inner">
+      <div class="award-badge fade-in">
+        <div class="icon">🏆</div>
+        <h3>Plaque of Appreciation</h3>
+        <p>Awarded by the Municipality of Lemery, Province of Batangas for participation in the <strong style="color:var(--yellow)">2023 Parade of Business Establishments</strong> during the Lemery Town Fiesta, August 12–16, 2023.</p>
+      </div>
+      <div class="award-text fade-in">
+        <div class="section-tag" style="color:var(--yellow)">About Us</div>
+        <h2 class="section-title">TRUSTED BY LEMERY</h2>
+        <p class="section-sub">Established on April 30, WestBat started as an Individual Partner Rider of SM Center Lemery and has grown into one of the most trusted delivery services in Batangas.</p>
+        <ul>
+          <li>SM Center Lemery Partner Rider</li>
+          <li>Locally owned & operated in Batangas</li>
+          <li>12,000+ satisfied customers on Facebook</li>
+          <li>Recognized by the Municipality of Lemery</li>
+          <li>Calabarzon region delivery coverage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">ORDER NOW</h2>
+      <p class="section-sub">Ready to order? Reach us through any of these channels and we'll get your delivery moving!</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card fade-in">
+          <div class="icon">📞</div>
+          <div>
+            <h4>Phone / Viber</h4>
+            <p><a href="tel:09683780645">0968 378 0645</a></p>
+          </div>
+        </div>
+        <div class="contact-card fade-in">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>P. Gomez Street, Brgy. Sangalang, Lemery, Batangas 4209</p>
+          </div>
+        </div>
+        <div class="contact-card fade-in">
+          <div class="icon">🌐</div>
+          <div>
+            <h4>Website</h4>
+            <p><a href="https://westbatdeliveryservices.com" target="_blank">westbatdeliveryservices.com</a></p>
+          </div>
+        </div>
+        <div class="contact-card fade-in">
+          <div class="icon">🕐</div>
+          <div>
+            <h4>Service Area</h4>
+            <p>Lemery & Calabarzon Region</p>
+          </div>
+        </div>
+      </div>
+      <div class="order-box fade-in">
+        <h3>READY TO ORDER?</h3>
+        <p>Contact us now and get your food delivered fast and safe. We're always ready to serve you!</p>
+        <a href="tel:09683780645" class="btn-primary">📞 Call 0968 378 0645</a>
+        <a href="https://m.me/westbatdeliveryservices" target="_blank" class="messenger-btn">💬 Message on Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <span>WestBat Delivery Services</span> · P. Gomez St., Brgy. Sangalang, Lemery, Batangas · <span>0968 378 0645</span></p>
+  <p style="margin-top:8px">Proudly serving Lemery & Calabarzon 🇵🇭</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
